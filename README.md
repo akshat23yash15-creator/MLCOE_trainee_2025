@@ -1,4 +1,4 @@
-# MLCOE Trainee 24 Repository
+# MLCOE Trainee 25 Repository
 
 This repository contains project code and submissions from MLCOE trainees. Each trainee will follow the guidelines below to submit their work through a structured Git workflow, ensuring consistency and organization across projects.
 
