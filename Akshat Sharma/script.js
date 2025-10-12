@@ -86,7 +86,7 @@ function spotlightlevel(level) {
   veil.style.setProperty('--spotlight', `${newradius}px`);
 }
 
-//spotlight
+//sptlit
 let spotcursor = { mouse: null, touch: null, resize: null };
 
 function initRoom() {
@@ -94,10 +94,10 @@ function initRoom() {
   const veil = document.getElementById('veil');
   const success = document.getElementById('success');
 
-  if (!scene || !veil) return console.warn('scene or veil missing');
+
 
   if (spotcursor.mouse) scene.removeEventListener('mousemove', spotcursor.mouse);
-  if (spotcursor.touch) scene.removeEventListener('touchmove', spotcursor.touch);
+//   if (spotcursor.touch) scene.removeEventListener('touchmove', spotcursor.touch);
   if (spotcursor.resize) window.removeEventListener('resize', spotcursor.resize);
 
   function scenecoordination(personx, persony) {
@@ -118,12 +118,12 @@ function initRoom() {
     updatespotlight(p.x, p.y);
   };
 
-  spotcursor.touch = function (event) {
-    if (!event.touches || event.touches.length === 0) return;
-    const finger = event.touches[0];
-    const p = scenecoordination(finger.clientX, finger.clientY);
-    updatespotlight(p.x, p.y);
-  };
+//   spotcursor.touch = function (event) {
+//     if (!event.touches || event.touches.length === 0) return;
+//     const finger = event.touches[0];
+//     const p = scenecoordination(finger.clientX, finger.clientY);
+//     updatespotlight(p.x, p.y);
+//   };
 
   const box = scene.getBoundingClientRect();
   const cx = Math.floor(box.width / 2);
@@ -131,7 +131,7 @@ function initRoom() {
   updatespotlight(cx, cy);
 
   scene.addEventListener('mousemove', spotcursor.mouse);
-  scene.addEventListener('touchmove', spotcursor.touch);
+//   scene.addEventListener('touchmove', spotcursor.touch);
 
   spotcursor.resize = function () {
     const r = scene.getBoundingClientRect();
